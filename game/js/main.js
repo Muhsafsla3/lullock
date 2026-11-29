@@ -171,6 +171,8 @@ function frame(ts) {
   if (aligned === 3 && !breath.active && !breath.done) {
     settleDelay += dt;
     if (settleDelay >= 0.9) breath.active = true;
+  } else {
+    settleDelay = 0;
   }
   updateBreath(breath, dt);
   if (breath.done && endEl.hidden) {

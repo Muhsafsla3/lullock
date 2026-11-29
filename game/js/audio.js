@@ -41,6 +41,9 @@ export class PadAudio {
   }
 
   setLevel(v) {
+    // Called every frame: only schedule a new ramp when the level really
+    // moved, so ramp events do not pile up on the gain node.
+    if (Math.abs(v - this.level) < 0.01) return;
     this.level = v;
     if (this.master && this.ctx && !this.muted) {
       this.master.gain.linearRampToValueAtTime(

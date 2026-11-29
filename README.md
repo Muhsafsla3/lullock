@@ -9,7 +9,8 @@ Lullock is a slow bedtime puzzle: turn three moon rings until their gaps align, 
 ## Run it
 
 ```sh
-node serve.ts, then open http://localhost:8080 (atau: serve game/ with any static server and open index.html)
+cd game && python3 -m http.server 8080
+# then open http://localhost:8080 (or serve game/ with any static server and open index.html)
 ```
 
 ---

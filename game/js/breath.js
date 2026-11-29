@@ -1,5 +1,6 @@
-// Breathing cue: once the firefly reaches the moon, a circle slowly swells
-// (breathe in, ~4 s) and shrinks (breathe out, ~6 s), three breaths, then done.
+// Breathing cue: once all three gaps align and hold for a short beat, a
+// circle slowly swells (breathe in, ~4 s) and shrinks (breathe out, ~6 s),
+// three breaths, then done.
 
 export const BREATH_IN = 4;
 export const BREATH_OUT = 6;

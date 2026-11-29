@@ -57,25 +57,27 @@ function drawStars(ctx, dim, time) {
 }
 
 function drawMoon(ctx, dim) {
+  // The moon dims with the night, but never goes out: at full dim it keeps
+  // 65% of its light so the scene stays readable as it darkens.
+  const moonLight = 1 - dim * 0.35;
   const glow = ctx.createRadialGradient(CX, CY, 30, CX, CY, 190);
-  glow.addColorStop(0, 'rgba(242, 200, 121, 0.5)');
+  glow.addColorStop(0, `rgba(242, 200, 121, ${0.5 * moonLight})`);
   glow.addColorStop(1, 'rgba(242, 200, 121, 0)');
   ctx.fillStyle = glow;
   ctx.beginPath();
   ctx.arc(CX, CY, 190, 0, Math.PI * 2);
   ctx.fill();
-  ctx.fillStyle = '#f2c879';
+  ctx.fillStyle = `rgba(242, 200, 121, ${moonLight})`;
   ctx.beginPath();
   ctx.arc(CX, CY, 54, 0, Math.PI * 2);
   ctx.fill();
   // Soft craters, barely there.
-  ctx.fillStyle = 'rgba(214, 164, 92, 0.5)';
+  ctx.fillStyle = `rgba(214, 164, 92, ${0.5 * moonLight})`;
   ctx.beginPath();
   ctx.arc(CX - 16, CY - 10, 9, 0, Math.PI * 2);
   ctx.arc(CX + 14, CY + 12, 7, 0, Math.PI * 2);
   ctx.arc(CX + 18, CY - 20, 5, 0, Math.PI * 2);
   ctx.fill();
-  void dim;
 }
 
 function drawRings(ctx, puzzle) {
