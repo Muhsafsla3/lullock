@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lullock — Moon Dial</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="scene" width="1280" height="800"></canvas>
+  <div id="hint">Seret cincin perlahan sampai celahnya sejajar.<br><span>Atau klik sebuah cincin, lalu pakai tombol &larr; &rarr;.</span></div>
+  <button id="mute" type="button" aria-label="Bisukan suara">&#9834;</button>
+  <div id="end" hidden>
+    <p class="goodnight">good night</p>
+    <p class="sub">tidur yang nyenyak</p>
+    <button id="again" type="button">main lagi</button>
+  </div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
